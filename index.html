@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffdce8"><title>Our Little Story ♡</title>
+<style>
+:root{--pink:#ff6f9f;--ink:#6c3650}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,serif;color:var(--ink);background:#ffe8f0;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(#fff5f8b3,#ffe2edb3),url("assets/background.jpg") center/cover no-repeat;opacity:.45;z-index:-2}
+body:after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at center,#fff7 0%,transparent 68%);z-index:-1;pointer-events:none}
+.heart{position:fixed;bottom:-30px;z-index:0;color:#f58bb0;opacity:.65;animation:floatUp linear forwards;pointer-events:none}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+main{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.page{display:none;width:min(760px,100%);min-height:75vh;padding:clamp(22px,5vw,46px);border:1px solid #ffffffc9;border-radius:28px;background:#fffaf2d9;box-shadow:0 18px 60px #a94e7130;text-align:center;backdrop-filter:blur(7px);position:relative;overflow:hidden}
+.page.active{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;animation:appear .6s ease}
+@keyframes appear{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2rem,7vw,3.5rem);margin:0;color:#d94f83}h2{font-size:clamp(1.5rem,5vw,2.2rem);margin:0;color:#d94f83}
+p{font-size:clamp(1.05rem,3vw,1.3rem);line-height:1.7;white-space:pre-wrap;margin:0;max-width:650px}
+img{max-width:100%;object-fit:cover;border-radius:20px;box-shadow:0 8px 24px #9e56752b}
+.hero{width:min(320px,85%);max-height:42vh}
+button{border:0;border-radius:999px;padding:13px 24px;background:linear-gradient(135deg,#ff83aa,#ec5790);color:white;font-weight:bold;font-size:1rem;box-shadow:0 8px 18px #e66a963d;cursor:pointer;position:relative;animation:wander 4.8s ease-in-out infinite alternate}
+@keyframes wander{0%{transform:translate(-10px,0)}25%{transform:translate(13px,-7px)}50%{transform:translate(-4px,8px)}75%{transform:translate(9px,2px)}100%{transform:translate(-12px,-5px)}}
+button:hover{filter:brightness(1.06);animation-play-state:paused}
+.two-pics{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:180px}
+.two-pics img{width:32%;max-height:210px}.two-pics img:first-child{align-self:flex-start}.two-pics img:last-child{align-self:flex-end}
+.thought{max-width:65%;padding:18px;background:#fff0f5d9;border-radius:20px}
+video{width:min(520px,100%);max-height:42vh;border-radius:18px;background:#222}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;width:100%;max-width:560px}
+li{background:#fff0f5;padding:13px 18px;border-radius:16px;font-size:1.1rem}
+.page-count{font:12px Arial,sans-serif;opacity:.65;margin-top:8px}
+@media(max-width:520px){.two-pics{gap:8px}.two-pics img{width:29%;max-height:145px}.thought{max-width:72%;padding:12px}.page{min-height:80vh}}
+</style></head>
+<body>
+<main id="story">
+<!-- EDIT PAGES BELOW: duplicate a <section class="page"> block to add as many pages as you like. -->
+<section class="page active">
+<h1>For My Favourite Person ♡</h1>
+<img class="hero" src="assets/page1.jpg" alt="Your photo">
+<p>A little story, made just for you...</p>
+<button onclick="nextPage()">Open my heart ♡</button>
+</section>
+<section class="page">
+<h2>Some things I want you to know</h2>
+<div class="two-pics"><img src="assets/page2-right.jpg" alt="Photo one"><div class="thought">Replace this with your own thoughts about her. Tell her what makes her special, what you notice, and how she makes ordinary days brighter. ♡</div><img src="assets/page2-left.jpg" alt="Photo two"></div>
+<button onclick="nextPage()">There is more ♡</button>
+</section>
+<section class="page">
+<h2>A little memory</h2>
+<video controls playsinline poster="assets/video-poster.jpg"><source src="assets/memory.mp4" type="video/mp4">Your browser does not support video.</video>
+<p>Write what this video means to you here. Add a memory, a feeling, or why you never want to forget this moment.</p>
+<button onclick="nextPage()">Next little surprise ♡</button>
+</section>
+<section class="page">
+<h2>Things I adore about you</h2>
+<ul><li>Your beautiful smile ♡</li><li>The way you make me laugh</li><li>Your kindness and your heart</li><li>The little things that make you, you</li></ul>
+<p>Edit these points in the HTML to make them yours.</p>
+<button onclick="nextPage()">Keep going ♡</button>
+</section>
+<section class="page">
+<h2>And this is not the end…</h2>
+<img class="hero" src="assets/extra.jpg" alt="Another favourite photo">
+<p>Add more pages by copying a page section and changing its content, images, or video.</p>
+<button onclick="nextPage()">One last thing ♡</button>
+</section>
+<section class="page">
+<h1>You're so loved ♡</h1>
+<p>Thank you for being you. This little website is just one tiny way of showing how much you mean to me.</p>
+<button onclick="goTo(0)">Read it again ♡</button>
+</section>
+</main>
+<audio id="bgm" src="assets/music.mp3" loop preload="auto"></audio>
+<script>
+const pages=[...document.querySelectorAll('.page')];let current=0;
+function showPage(n){pages[current].classList.remove('active');current=(n+pages.length)%pages.length;pages[current].classList.add('active');}
+function nextPage(){showPage(current+1)}
+function goTo(n){showPage(n)}
+// Browsers usually block sound until the visitor taps. Try autoplay, then start on the first interaction.
+const music=document.getElementById('bgm');
+window.addEventListener('load',()=>music.play().catch(()=>{}));
+function startMusic(){if(music.paused)music.play().catch(()=>{});document.removeEventListener('pointerdown',startMusic)}
+document.addEventListener('pointerdown',startMusic);
+setInterval(()=>{const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','ღ'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*20)+'px';h.style.animationDuration=(6+Math.random()*7)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),14000)},650);
+</script></body></html>
